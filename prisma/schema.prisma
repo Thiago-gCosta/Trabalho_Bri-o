@@ -1,0 +1,27 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User{
+    id Int @id @default(autoincrement())
+    name String @unique
+    email String
+    password String 
+    profile String
+    Pet Pet[]
+}
+
+model Pet{
+    id Int @id @default(autoincrement())
+    name String @unique
+    apelido String
+    profile String
+    idade DateTime
+    id_pet Int
+    user User @relation(fields: [id_pet], references: [id])
+}
